@@ -1,0 +1,411 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safelet Design System - Kid-friendly fintech colors */
+
+@layer base {
+  :root {
+    /* Brand Colors */
+    --background: 0 0% 100%; /* Pure white */
+    --foreground: 0 0% 9%; /* Near black for text */
+
+    /* Card Colors */
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 0 0% 9%; /* Near black */
+
+    /* Interactive Elements */
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 0 0% 9%; /* Near black */
+
+    /* Primary Colors - Blue */
+    --primary: 200 100% 50%; /* Sky blue */
+    --primary-foreground: 0 0% 100%; /* White text */
+    --primary-light: 200 100% 95%; /* Light blue background */
+    --primary-glow: 200 100% 60%; /* Glow effect */
+
+    /* Secondary Colors - Light Blue */
+    --secondary: 200 50% 90%; /* Light blue */
+    --secondary-foreground: 200 100% 20%; /* Dark blue text */
+    --secondary-light: 200 50% 95%; /* Very light blue */
+
+    /* Accent Colors - Pink */
+    --accent: 330 100% 70%; /* Pink */
+    --accent-foreground: 0 0% 100%; /* White text */
+    --accent-light: 330 100% 95%; /* Light pink background */
+
+    /* Success Colors - Green */
+    --success: 120 100% 40%; /* Green */
+    --success-foreground: 0 0% 100%; /* White text */
+    --success-light: 120 100% 95%; /* Light green background */
+
+    /* Warning Colors - Orange */
+    --warning: 30 100% 50%; /* Orange */
+    --warning-foreground: 0 0% 100%; /* White text */
+
+    /* Destructive Colors - Red */
+    --destructive: 0 100% 50%; /* Red */
+    --destructive-foreground: 0 0% 100%; /* White text */
+
+    /* Muted Colors */
+    --muted: 0 0% 96%; /* Light gray */
+    --muted-foreground: 0 0% 35%; /* Dark gray for better contrast */
+
+    /* Border Colors - Strong black borders for light mode */
+    --border: 0 0% 20%; /* Dark gray/black */
+    --input: 0 0% 20%; /* Dark gray/black */
+    --ring: 200 100% 50%; /* Sky blue focus ring */
+
+    /* Sidebar Colors */
+    --sidebar-background: 0 0% 98%; /* Very light gray */
+    --sidebar-foreground: 0 0% 9%; /* Near black */
+    --sidebar-primary: 200 100% 50%; /* Sky blue */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
+    --sidebar-accent: 330 100% 70%; /* Pink */
+    --sidebar-accent-foreground: 0 0% 100%; /* White */
+    --sidebar-border: 0 0% 20%; /* Dark gray/black */
+    --sidebar-ring: 200 100% 50%; /* Sky blue */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200 100% 50%) 0%, hsl(200 100% 60%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(200 50% 90%) 0%, hsl(200 50% 95%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(330 100% 70%) 0%, hsl(330 100% 80%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(120 100% 40%) 0%, hsl(120 100% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(200 100% 50%) 0%, hsl(330 100% 70%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(200 50% 98%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-glow: 0 0 20px hsl(200 100% 50% / 0.3);
+    --shadow-success: 0 4px 14px 0 hsl(120 100% 40% / 0.2);
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Border Radius */
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Brand Colors */
+    --background: 0 0% 9%; /* Dark background */
+    --foreground: 0 0% 98%; /* Light text */
+
+    /* Card Colors */
+    --card: 0 0% 9%; /* Dark */
+    --card-foreground: 0 0% 98%; /* Light text */
+
+    /* Interactive Elements */
+    --popover: 0 0% 9%; /* Dark */
+    --popover-foreground: 0 0% 98%; /* Light text */
+
+    /* Primary Colors - Blue */
+    --primary: 200 100% 60%; /* Lighter blue for dark mode */
+    --primary-foreground: 0 0% 9%; /* Dark text */
+    --primary-light: 200 100% 15%; /* Dark blue background */
+    --primary-glow: 200 100% 70%; /* Brighter glow */
+
+    /* Secondary Colors - Light Blue */
+    --secondary: 200 30% 20%; /* Dark blue */
+    --secondary-foreground: 0 0% 98%; /* Light text */
+    --secondary-light: 200 30% 15%; /* Very dark blue */
+
+    /* Accent Colors - Pink */
+    --accent: 330 100% 80%; /* Lighter pink for dark mode */
+    --accent-foreground: 0 0% 9%; /* Dark text */
+    --accent-light: 330 100% 15%; /* Dark pink background */
+
+    /* Success Colors - Green */
+    --success: 120 100% 50%; /* Lighter green for dark mode */
+    --success-foreground: 0 0% 9%; /* Dark text */
+    --success-light: 120 100% 15%; /* Dark green background */
+
+    /* Warning Colors - Orange */
+    --warning: 30 100% 60%; /* Lighter orange for dark mode */
+    --warning-foreground: 0 0% 9%; /* Dark text */
+
+    /* Destructive Colors - Red */
+    --destructive: 0 100% 60%; /* Lighter red for dark mode */
+    --destructive-foreground: 0 0% 9%; /* Dark text */
+
+    /* Muted Colors */
+    --muted: 0 0% 15%; /* Dark gray */
+    --muted-foreground: 220 13% 75%; /* Light gray for better contrast */
+
+    /* Border Colors - Lighter borders for dark mode */
+    --border: 220 13% 30%; /* Lighter blue-gray */
+    --input: 220 13% 30%; /* Lighter blue-gray */
+    --ring: 200 100% 60%; /* Sky blue focus ring */
+
+    /* Sidebar Colors */
+    --sidebar-background: 0 0% 12%; /* Dark gray */
+    --sidebar-foreground: 0 0% 98%; /* Light text */
+    --sidebar-primary: 200 100% 60%; /* Sky blue */
+    --sidebar-primary-foreground: 0 0% 9%; /* Dark text */
+    --sidebar-accent: 330 100% 80%; /* Pink */
+    --sidebar-accent-foreground: 0 0% 9%; /* Dark text */
+    --sidebar-border: 220 13% 30%; /* Lighter blue-gray */
+    --sidebar-ring: 200 100% 60%; /* Sky blue */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200 100% 60%) 0%, hsl(200 100% 70%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(200 30% 20%) 0%, hsl(200 30% 25%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(330 100% 80%) 0%, hsl(330 100% 90%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(120 100% 50%) 0%, hsl(120 100% 60%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(200 100% 60%) 0%, hsl(330 100% 80%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 9%) 0%, hsl(200 30% 12%) 100%);
+
+    /* Shadows */
+    --shadow-card: 0 4px 6px -1px hsl(0 0% 0% / 0.3), 0 2px 4px -2px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 20px hsl(200 100% 60% / 0.4);
+    --shadow-success: 0 4px 14px 0 hsl(120 100% 50% / 0.3);
+
+    /* Transitions */
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Border Radius */
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Global icon and emoji visibility rules */
+  svg, .lucide-icon {
+    @apply text-foreground;
+  }
+
+  .emoji, [data-emoji] {
+    @apply text-foreground;
+  }
+
+  /* Context-specific icon colors */
+  .bg-primary svg, .bg-primary .lucide-icon {
+    @apply text-primary-foreground;
+  }
+
+  .bg-secondary svg, .bg-secondary .lucide-icon {
+    @apply text-secondary-foreground;
+  }
+
+  .bg-accent svg, .bg-accent .lucide-icon {
+    @apply text-accent-foreground;
+  }
+
+  .bg-success svg, .bg-success .lucide-icon {
+    @apply text-success-foreground;
+  }
+
+  .bg-destructive svg, .bg-destructive .lucide-icon {
+    @apply text-destructive-foreground;
+  }
+
+  .card svg, .card .lucide-icon {
+    @apply text-card-foreground;
+  }
+
+  /* Ensure proper icon contrast in buttons */
+  button svg, button .lucide-icon {
+    @apply text-current;
+  }
+
+  /* Fix navigation icons */
+  nav svg, nav .lucide-icon {
+    @apply text-foreground;
+  }
+
+  /* Fix header icons */
+  header svg, header .lucide-icon {
+    @apply text-foreground;
+  }
+
+  /* Ensure icons in badges are visible */
+  .badge svg, .badge .lucide-icon {
+    @apply text-current;
+  }
+
+  /* Enhanced text contrast and visibility */
+  .text-foreground {
+    color: hsl(var(--foreground));
+  }
+
+  .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .text-card-foreground {
+    color: hsl(var(--card-foreground));
+  }
+
+  .text-primary-foreground {
+    color: hsl(var(--primary-foreground));
+  }
+
+  .text-secondary-foreground {
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .text-accent-foreground {
+    color: hsl(var(--accent-foreground));
+  }
+
+  .text-success-foreground {
+    color: hsl(var(--success-foreground));
+  }
+
+  .text-destructive-foreground {
+    color: hsl(var(--destructive-foreground));
+  }
+
+  /* Ensure proper contrast for all text elements */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-foreground;
+  }
+
+  p, span, div {
+    @apply text-foreground;
+  }
+
+  /* Fix any remaining hardcoded colors */
+  .text-gray-900 {
+    @apply text-foreground;
+  }
+
+  .text-gray-800 {
+    @apply text-foreground;
+  }
+
+  .text-gray-700 {
+    @apply text-muted-foreground;
+  }
+
+  .text-gray-600 {
+    @apply text-muted-foreground;
+  }
+
+  .text-gray-500 {
+    @apply text-muted-foreground;
+  }
+
+  .text-black {
+    @apply text-foreground;
+  }
+
+  /* Dark mode specific fixes */
+  .dark .text-gray-900 {
+    @apply text-foreground;
+  }
+
+  .dark .text-gray-800 {
+    @apply text-foreground;
+  }
+
+  .dark .text-gray-700 {
+    @apply text-muted-foreground;
+  }
+
+  .dark .text-gray-600 {
+    @apply text-muted-foreground;
+  }
+
+  .dark .text-gray-500 {
+    @apply text-muted-foreground;
+  }
+
+  .dark .text-black {
+    @apply text-foreground;
+  }
+
+  /* Enhanced icon visibility for colored backgrounds */
+  .text-pink-600 svg, .text-pink-600 .lucide-icon {
+    color: rgb(219 39 119);
+  }
+
+  .text-green-600 svg, .text-green-600 .lucide-icon {
+    color: rgb(22 163 74);
+  }
+
+  .text-blue-600 svg, .text-blue-600 .lucide-icon {
+    color: rgb(37 99 235);
+  }
+
+  .text-purple-600 svg, .text-purple-600 .lucide-icon {
+    color: rgb(147 51 234);
+  }
+
+  .text-orange-600 svg, .text-orange-600 .lucide-icon {
+    color: rgb(234 88 12);
+  }
+
+  .text-yellow-600 svg, .text-yellow-600 .lucide-icon {
+    color: rgb(202 138 4);
+  }
+
+  .text-sky-600 svg, .text-sky-600 .lucide-icon {
+    color: rgb(2 132 199);
+  }
+
+  /* Ensure icons are visible in dark mode */
+  .dark svg, .dark .lucide-icon {
+    @apply text-foreground;
+  }
+
+  .dark .text-pink-600 svg, .dark .text-pink-600 .lucide-icon {
+    color: rgb(244 114 182);
+  }
+
+  .dark .text-green-600 svg, .dark .text-green-600 .lucide-icon {
+    color: rgb(74 222 128);
+  }
+
+  .dark .text-blue-600 svg, .dark .text-blue-600 .lucide-icon {
+    color: rgb(96 165 250);
+  }
+
+  .dark .text-purple-600 svg, .dark .text-purple-600 .lucide-icon {
+    color: rgb(196 181 253);
+  }
+
+  .dark .text-orange-600 svg, .dark .text-orange-600 .lucide-icon {
+    color: rgb(251 146 60);
+  }
+
+  .dark .text-yellow-600 svg, .dark .text-yellow-600 .lucide-icon {
+    color: rgb(250 204 21);
+  }
+
+  /* Theme toggle specific styling */
+  .theme-toggle-button {
+    @apply transition-all duration-300;
+  }
+
+  .theme-toggle-button:hover {
+    @apply scale-105;
+  }
+
+  /* Ensure theme toggle icons are always visible */
+  .theme-toggle-button svg {
+    @apply transition-colors duration-300;
+  }
+
+  /* Light mode theme toggle */
+  .theme-toggle-button .text-gray-700 {
+    color: rgb(55 65 81);
+  }
+
+  /* Dark mode theme toggle */
+  .dark .theme-toggle-button .text-gray-300 {
+    color: rgb(209 213 219);
+  }
+
+  .dark .theme-toggle-button .text-yellow-400 {
+    color: rgb(250 204 21);
+  }
+}
