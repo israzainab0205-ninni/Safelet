@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://safelet.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Disallow admin areas for security
+Disallow: /admin/
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+
+# Allow important pages
+Allow: /
+Allow: /about
+Allow: /auth
+Allow: /dashboard
+Allow: /children
+Allow: /allowances
+Allow: /savings
+Allow: /goals
+Allow: /achievements
+Allow: /transactions
+Allow: /settings
+
+# Host
+Host: https://safelet.com
