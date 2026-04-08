@@ -25,7 +25,7 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { mockDataService } from "@/services/mockData";
 import { toast } from "@/hooks/use-toast";
-import { BarChart, Bar, CartesianGrid, XAxis, YAxis } from "recharts";
+import { BarChart, Bar, CartesianGrid, XAxis, YAxis, PieChart, Pie, Cell } from "recharts";
 
 interface MonthlySummary {
   monthKey: string; // e.g. "2025-01"
@@ -44,6 +44,7 @@ export function MonthlyInsightsPage() {
   const { user } = useAuth();
   const [range, setRange] = useState("6"); // last 6 months by default
   const [summaries, setSummaries] = useState<MonthlySummary[]>([]);
+  const [expenditureData, setExpenditureData] = useState<{name: string, value: number}[]>([]);
 
   useEffect(() => {
     if (!user) return;
@@ -59,6 +60,7 @@ export function MonthlyInsightsPage() {
       const monthsBack = range === "all" ? 60 : parseInt(range, 10); // cap at 5 years
 
       const map = new Map<string, MonthlySummary>();
+      const expMap = new Map<string, number>();
 
       for (const tx of allTx) {
         const d = new Date(tx.created_at);
@@ -88,6 +90,8 @@ export function MonthlyInsightsPage() {
         }
         if (tx.from_user === user.id) {
           summary.outgoing += tx.amount;
+          const currentExp = expMap.get(tx.type) || 0;
+          expMap.set(tx.type, currentExp + tx.amount);
         }
       }
 
@@ -99,7 +103,13 @@ export function MonthlyInsightsPage() {
         s.net = s.incoming - s.outgoing;
       }
 
+      const expList = Array.from(expMap.entries()).map(([name, value]) => ({
+        name: name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+        value
+      }));
+
       setSummaries(list);
+      setExpenditureData(expList);
     } catch (error) {
       console.error("Error building monthly insights", error);
       toast({
@@ -187,6 +197,39 @@ export function MonthlyInsightsPage() {
                 />
               </BarChart>
             </ChartContainer>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Expenditure Breakdown Pie Chart */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Expenditure Breakdown</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {expenditureData.length === 0 ? (
+            <p className="text-muted-foreground text-sm">No expenditure data available.</p>
+          ) : (
+            <div className="w-full flex justify-center h-[300px]">
+              <ChartContainer config={{}} className="w-full h-full">
+                <PieChart>
+                  <Pie
+                    data={expenditureData}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    dataKey="value"
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  >
+                    {expenditureData.map((entry, index) => {
+                      const COLORS = ['#22c55e', '#3b82f6', '#ef4444', '#f59e0b', '#8b5cf6'];
+                      return <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />;
+                    })}
+                  </Pie>
+                  <ChartTooltip content={<ChartTooltipContent />} />
+                </PieChart>
+              </ChartContainer>
+            </div>
           )}
         </CardContent>
       </Card>

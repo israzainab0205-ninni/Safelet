@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +26,7 @@ import {
   Award,
   GraduationCapIcon
 } from "lucide-react";
+import { PieChart, Pie, Cell, Tooltip as RechartsTooltip, Legend, ResponsiveContainer } from "recharts";
 
 export function SavingsPage() {
   const { user } = useAuth();
@@ -40,6 +41,7 @@ export function SavingsPage() {
     description: '',
     category: 'general'
   });
+  const [goalsDistribution, setGoalsDistribution] = useState<{name: string, value: number}[]>([]);
 
   useEffect(() => {
     if (user) {
@@ -79,8 +81,22 @@ export function SavingsPage() {
         .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
         .slice(0, 20);
 
+      // Setup goals distribution data
+      const categoryMap = new Map<string, number>();
+      goalsData.forEach(g => {
+        if (g.status === 'in_progress') {
+          const cat = g.category || 'general';
+          categoryMap.set(cat, (categoryMap.get(cat) || 0) + Number(g.target_amount || 0));
+        }
+      });
+      const distData = Array.from(categoryMap.entries()).map(([name, value]) => ({ 
+        name: name.charAt(0).toUpperCase() + name.slice(1), 
+        value 
+      }));
+
       setGoals(goalsData);
       setSavingsHistory(historyData);
+      setGoalsDistribution(distData);
     } catch (error) {
       console.error('Error fetching savings data:', error);
       toast({
@@ -419,6 +435,38 @@ export function SavingsPage() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Goals Distribution Pie Chart */}
+      {goalsDistribution.length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Active Goals Distribution</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="w-full flex justify-center h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={goalsDistribution}
+                    cx="50%"
+                    cy="50%"
+                    outerRadius={100}
+                    dataKey="value"
+                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                  >
+                    {goalsDistribution.map((entry, index) => {
+                      const COLORS = ['#3b82f6', '#f59e0b', '#22c55e', '#ef4444', '#8b5cf6'];
+                      return <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />;
+                    })}
+                  </Pie>
+                  <RechartsTooltip formatter={(value: number) => `₹${value.toFixed(2)}`} />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Goals List */}
       <Tabs defaultValue="active" className="space-y-4">

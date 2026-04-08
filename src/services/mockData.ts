@@ -37,6 +37,7 @@ export interface SavingsGoal {
   saved_amount: number;
   status: GoalStatus;
   created_at: string;
+  category?: string;
 }
 
 export interface Transaction {
